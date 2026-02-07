@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  /* Zaga Verde Principal - Color primario */
+  --color-primary: 120 15% 48%; /* #7A9B7E */
+  /* Zaga Verde Hover */
+  --color-primary-hover: 120 15% 42%; /* #6A8B6E */
+
+  /* Colores específicos para Zaga Landing (modo claro) */
+  --color-zaga-green-gray: 120 15% 48%; /* #7A9B7E */
+  --color-zaga-green-hover: 120 15% 42%; /* #6A8B6E */
+  --color-zaga-silver: 210 15% 70%;
+  --color-zaga-black: 0 0% 9%;
+  --color-zaga-text: 0 0% 9%;
+  --color-zaga-white: 0 0% 100%;
+  --color-zaga-gray-50: 210 40% 98%;
+  --color-zaga-gray-100: 210 40% 96%;
+
+  /* Tokens base (usados por @theme) */
+  --background: hsl(var(--color-zaga-gray-50));
+  --foreground: hsl(var(--color-zaga-text));
+
+  --font-sans-stack: ui-sans-serif, system-ui, sans-serif;
+  --font-mono-stack: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Colores específicos para Zaga Landing (modo oscuro) */
+    --color-zaga-green-gray: 120 15% 25%;
+    --color-zaga-green-hover: 120 15% 35%;
+    --color-zaga-silver: 210 15% 85%;
+    --color-zaga-black: 0 0% 100%;
+    --color-zaga-text: 0 0% 100%;
+    --color-zaga-white: 0 0% 0%;
+    --color-zaga-gray-50: 0 0% 9%;
+    --color-zaga-gray-100: 0 0% 15%;
+
+    --background: hsl(var(--color-zaga-gray-50));
+    --foreground: hsl(var(--color-zaga-text));
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
